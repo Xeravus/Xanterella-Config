@@ -21,12 +21,12 @@
     };
     nix = {
       settings = {
-        #extra-substituters = [
-        #  "https://attic.xanterella.de/main"
-        #];
-        #extra-trusted-public-keys = [
-        #  "main:hb8AzhhBIUsAT+TOJnzHMC9+WiYlQh9fSGeDxzQgy4s="
-        #];
+        extra-substituters = [
+          "https://attic.xanterella.de/main"
+        ];
+        extra-trusted-public-keys = [
+          "main:g4q9ERsr8dwE62Gc4JS6+EX4KduyQ+c73EgT+GV/JNk="
+        ];
       };
     };
     systemd = {
