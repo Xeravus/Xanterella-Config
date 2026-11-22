@@ -90,6 +90,7 @@ in {
             v = "nvim";
             vim = "nvim";
             sv = "sudo nvim";
+            t = "tmux";
             nix-pr = "nixpkgs-review pr --print-result";
             b = "btop";
             carrun = "cargo c && cargo t && cargo b";

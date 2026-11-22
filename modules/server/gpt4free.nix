@@ -31,7 +31,6 @@ in {
               "0.0.0.0:8071:1337"
               "0.0.0.0:8072:7900"
             ];
-            shm_size = "4gb";
             volumes = [
               "/mnt/server-data/gpt4free/cookies:/app/har_and_cookies"
               "/mnt/server-data/gtp4free/media:/app/generated_media"
