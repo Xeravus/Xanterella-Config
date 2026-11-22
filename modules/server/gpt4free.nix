@@ -24,8 +24,8 @@ in {
       oci-containers = {
         backend = "podman";
         containers = {
-          gtp4free = {
-            image = "ghcr.io/hlohaus789/g4f:latest";
+          gpt4free = {
+            image = "docker.io/hlohaus789/g4f:latest";
             ports = [
               "0.0.0.0:8070:8080"
               "0.0.0.0:8071:1337"
