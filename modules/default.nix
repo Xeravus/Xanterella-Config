@@ -1,18 +1,18 @@
 {
   imports = [
-    ./apps
-    ./essentials
-    ./desktop
-    ./server
-    ./desktop/gnome
-    ./dev
-    ./vault
-    ./desktop/hyprland
     ./agenix
-    ./nixconf
-    ./cybersec
-    ./games
+    ./desktop/hyprland
+    ./essentials
+    ./vault
+    ./dev
     ./creative
+    ./games
     ./boot
+    ./nixconf
+    ./apps
+    ./server
+    ./cybersec
+    ./desktop/gnome
+    ./desktop
   ];
 }
