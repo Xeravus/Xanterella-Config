@@ -43,6 +43,9 @@
       immich-ml = {
         enable = true;
       };
+      gpt4free = {
+        enable = true;
+      };
     };
   };
 }

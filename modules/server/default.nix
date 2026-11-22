@@ -25,5 +25,6 @@
     ./homarr.nix
     ./attic-server.nix
     ./garage.nix
+    ./gpt4free.nix
   ];
 }
