@@ -99,7 +99,7 @@ in {
             cat = "bat";
             thm = "sudo openvpn ~/tryhackme/VPN/tryhackme.ovpn";
             larp = "cargo clean -q && cargo build --vv -r";
-            immich-upload = "nix-shell -p immich-cli --run \"immich upload /home/cato/mount/DCIM/113___11/ -r\"";
+            #immich-upload = "nix-shell -p immich-cli --run \"immich upload /home/cato/mount/DCIM/113___11/ -r\"";
 
             alpha = "ssh cato@alpha";
             beta = "ssh cato@beta";

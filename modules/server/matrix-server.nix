@@ -31,28 +31,6 @@ in {
       };
     };
     services = {
-      postgresql = {
-        enable = true;
-        ensureDatabases = [
-          "matrix-synapse"
-          "mautrix-whatsapp"
-          "mautrix-discord"
-        ];
-        ensureUsers = [
-          {
-            name = "matrix-synapse";
-            ensureDBOwnership = true;
-          }
-          {
-            name = "mautrix-whatsapp";
-            ensureDBOwnership = true;
-          }
-          {
-            name = "mautrix-discord";
-            ensureDBOwnership = true;
-          }
-        ];
-      };
       matrix-synapse = {
         enable = true;
         settings = {

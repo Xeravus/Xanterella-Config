@@ -20,6 +20,9 @@
       vikunja = {
         enable = true;
       };
+      postgres = {
+        enable = true;
+      };
       monitoring = {
         enable = true;
       };

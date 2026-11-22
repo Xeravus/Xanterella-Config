@@ -1,6 +1,7 @@
 {
   imports = [
     ./paperlessngx.nix
+    ./postgres.nix
     ./minecraft-server.nix
     ./arcane.nix
     ./home-assistant.nix

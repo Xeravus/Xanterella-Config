@@ -21,17 +21,6 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && nodeCfg.enable) {
-    services.postgresql = {
-      enable = true;
-      package = pkgs.postgresql_16;
-      ensureDatabases = ["attic"];
-      ensureUsers = [
-        {
-          name = "attic";
-          ensureDBOwnership = true;
-        }
-      ];
-    };
     services = {
       atticd = {
         enable = true;
@@ -40,7 +29,7 @@ in {
         settings = {
           listen = "0.0.0.0:6000";
           database = {
-            url = "postgres:///attic?host=/var/run/postgresql&user=attic";
+            url = "postgres:///atticd?host=/run/postgresql&user=atticd";
           };
           storage = {
             type = "local";
@@ -55,6 +44,7 @@ in {
         };
       };
     };
+
     users = {
       users = {
         atticd = {
@@ -66,9 +56,13 @@ in {
         atticd = {};
       };
     };
+
     systemd = {
       services = {
         atticd = {
+          requires = ["postgresql.service"];
+          after = ["postgresql.service"];
+
           serviceConfig = {
             DynamicUser = lib.mkForce false;
             ReadWritePaths = ["/mnt/server-data/attic"];
@@ -82,6 +76,7 @@ in {
         ];
       };
     };
+
     environment = {
       systemPackages = with pkgs-bleeding; [
         openssl

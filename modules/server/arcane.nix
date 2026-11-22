@@ -15,13 +15,6 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && nodeCfg.enable) {
-    age = {
-      secrets = {
-        arcane-token = {
-          file = ./. + "/../agenix/arcane-token-${config.networking.hostName}.env.age";
-        };
-      };
-    };
     virtualisation = {
       podman = {
         dockerCompat = true;
@@ -39,7 +32,7 @@ in {
               "EDGE_TRANSPORT" = "poll";
             };
             environmentFiles = [
-              config.age.secrets.arcane-token.path
+              #config.age.secrets.arcane-token.path
             ];
             volumes = [
               "/run/podman/podman.sock:/var/run/docker.sock"

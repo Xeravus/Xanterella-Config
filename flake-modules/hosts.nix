@@ -169,7 +169,6 @@
           };
           modules = [
             inputs.disko.nixosModules.disko
-            ./../hosts/xorus/configuration.nix
             ./../profiles/ssh-keys.nix
           ];
         });
