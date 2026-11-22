@@ -25,7 +25,7 @@
           "https://attic.xanterella.de/main"
         ];
         extra-trusted-public-keys = [
-          "main:g4q9ERsr8dwE62Gc4JS6+EX4KduyQ+c73EgT+GV/JNk="
+          "main:GGnAzV4mtMAu2g8L6VM9HWthxsemvOfuiiXnSoDe6PM="
         ];
       };
     };
