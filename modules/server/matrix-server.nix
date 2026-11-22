@@ -116,28 +116,6 @@ in {
             };
           };
         };
-        postgresql = {
-          enable = true;
-          ensureDatabases = [
-            "matrix-synapse"
-            "mautrix-whatsapp"
-            "mautrix-discord"
-          ];
-          ensureUsers = [
-            {
-              ensureDBOwnership = true;
-              name = "matrix-synapse";
-            }
-            {
-              ensureDBOwnership = true;
-              name = "mautrix-whatsapp";
-            }
-            {
-              ensureDBOwnership = true;
-              name = "mautrix-discord";
-            }
-          ];
-        };
         tailscale = {
           enable = true;
           permitCertUid = "caddy";

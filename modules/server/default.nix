@@ -19,6 +19,7 @@
     ./opsbot.nix
     ./paperlessngx.nix
     ./pihole.nix
+    ./postgres.nix
     ./prometheus.nix
     ./stay-on.nix
     ./stress.nix

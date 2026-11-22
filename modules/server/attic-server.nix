@@ -27,7 +27,7 @@ in {
               "nar-size-threshold" = 65536;
             };
             database = {
-              url = "postgres:///attic?host=/var/run/postgresql&user=attic";
+              url = "postgres:///atticd?host=/run/postgresql&user=atticd";
             };
             listen = "0.0.0.0:6000";
             storage = {
@@ -37,22 +37,15 @@ in {
           };
         };
       };
-      services.postgresql = {
-        enable = true;
-        ensureDatabases = [
-          "attic"
-        ];
-        ensureUsers = [
-          {
-            ensureDBOwnership = true;
-            name = "attic";
-          }
-        ];
-        package = pkgs.postgresql_16;
-      };
       systemd = {
         services = {
           atticd = {
+            after = [
+              "postgresql.service"
+            ];
+            requires = [
+              "postgresql.service"
+            ];
             serviceConfig = {
               DynamicUser = lib.mkForce false;
               ReadWritePaths = [

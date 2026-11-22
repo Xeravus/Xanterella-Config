@@ -42,6 +42,9 @@
       opsbot = {
         enable = false;
       };
+      postgres = {
+        enable = true;
+      };
       prometheus = {
         enable = true;
       };
