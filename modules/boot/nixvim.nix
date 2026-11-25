@@ -164,6 +164,12 @@
           lualine = {
             enable = true;
           };
+          render-markdown = {
+            enable = true;
+          };
+          indent-blankline = {
+            enable = true;
+          };
           treesitter = {
             enable = true;
           };
