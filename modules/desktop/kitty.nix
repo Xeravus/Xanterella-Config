@@ -25,6 +25,10 @@
     initial_window_height           480
     window_padding_width            5
 
+    cursor_trail                    1
+    cursor_trail_decay              0.1 0.4
+    cursor_trail_start_threshold    2
+
     background_opacity              0.25
 
     confirm_os_window_close         0
