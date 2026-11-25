@@ -11,6 +11,9 @@
       lazysql = {
         enable = true;
       };
+      codex = {
+        enable = true;
+      };
       nix-review = {
         enable = true;
       };
