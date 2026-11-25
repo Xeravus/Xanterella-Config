@@ -43,6 +43,9 @@ in {
           extraLabels = runnerCfg.labels;
           nodeRuntimes = ["node24"];
           replace = true;
+          user = "github-runner";
+          group = "github-runner";
+          workDir = "/mnt/server-data/github-runner/default_builder";
           extraPackages = with pkgs-unstable; [
             git
             nodejs
@@ -50,6 +53,18 @@ in {
           ];
         })
         cfg;
+    };
+    users.users.github-runner = {
+      isSystemUser = true;
+      group = "github-runner";
+    };
+    users.groups.github-runner = {};
+    systemd = {
+      tmpfiles = {
+        rules = [
+          "d /mnt/server-data/github-runner/default_builder 0755 github-runner github-runner -"
+        ];
+      };
     };
   };
 }
