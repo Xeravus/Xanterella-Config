@@ -173,6 +173,9 @@
           treesitter = {
             enable = true;
           };
+          ts-autotag = {
+            enable = true;
+          };
           bufferline = {
             enable = true;
           };
@@ -270,6 +273,34 @@
                 nix = [
                   "alejandra"
                 ];
+                javascript = [
+                  "prettierd"
+                  "prettier"
+                ];
+                javascriptreact = [
+                  "prettierd"
+                  "prettier"
+                ];
+                typescript = [
+                  "prettierd"
+                  "prettier"
+                ];
+                typescriptreact = [
+                  "prettierd"
+                  "prettier"
+                ];
+                html = [
+                  "prettierd"
+                  "prettier"
+                ];
+                css = [
+                  "prettierd"
+                  "prettier"
+                ];
+                json = [
+                  "prettierd"
+                  "prettier"
+                ];
               };
             };
           };
@@ -292,6 +323,15 @@
           lsp = {
             enable = true;
             servers = {
+              ts_ls = {
+                enable = true;
+              };
+              html = {
+                enable = true;
+              };
+              cssls = {
+                enable = true;
+              };
               # rust_analyzer = {
               # enable = false;
               # installCargo = true;
@@ -309,6 +349,10 @@
         };
         extraPackages = with pkgs-new; [
           alejandra
+          prettierd
+          prettier
+          typescript-language-server
+          vscode-langservers-extracted
         ];
       };
     };
