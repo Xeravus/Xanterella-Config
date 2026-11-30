@@ -181,6 +181,11 @@
           };
           hardtime = {
             enable = true;
+            settings = {
+              max_count = 2;
+              max_time = 1500;
+              allow_different_key = false;
+            };
           };
           highlight-colors = {
             enable = true;
