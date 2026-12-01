@@ -1,6 +1,8 @@
 {
   imports = [
     ./audio.nix
+    ./pyroclear.nix
+    ./netbird.nix
     ./nix-warper.nix
     ./bluetooth.nix
     ./btop.nix
@@ -16,5 +18,6 @@
     ./wget.nix
     ./zip.nix
     ./shells.nix
+    ./attic.nix
   ];
 }

@@ -14,12 +14,24 @@
       url = "github:nixos/nixpkgs/nixpkgs-unstable";
       flake = true;
     };
+    nixpkgs-bleeding-edge = {
+      url = "github:nixos/nixpkgs/nixpkgs-unstable";
+      flake = true;
+    };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       flake = true;
     };
     nix-programs = {
       url = "github:Xeravus/Nixos_programs/stable";
+      flake = true;
+    };
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      flake = true;
+    };
+    wrapper-modules = {
+      url = "github:BirdeeHub/nix-wrapper-modules";
       flake = true;
     };
     spicetify-nix = {
@@ -39,6 +51,10 @@
       flake = true;
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     disko = {
       url = "github:nix-community/disko";
       flake = true;
@@ -52,9 +68,17 @@
       url = "github:zhaofengli/colmena";
       flake = true;
     };
-    p10k-src = {
-      url = "github:romkatv/powerlevel10k";
+    nix-minecraft = {
+      url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    xanterella-etc = {
+      url = "github:Xeravus/Xanterella-Etc";
       flake = false;
+    };
+    pyroclear = {
+      url = "github:shreyanth-sureshkrishnaa/pyroclear";
+      flake = true;
     };
     pomo-src = {
       url = "github:Bahaaio/pomo";
@@ -62,27 +86,8 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nix-programs,
-    colmena,
-    pomo-src,
-    ...
-  } @ inputs: let
+  outputs = inputs @ {flake-parts, ...}: let
     systemarch = "x86_64-linux";
-    pkgs-new = import inputs.nixpkgs-new {
-      system = systemarch;
-      config = {
-        allowUnfree = true;
-      };
-    };
-    pkgs-unstable = import inputs.nixpkgs-unstable {
-      system = systemarch;
-      config = {
-        allowUnfree = true;
-      };
-    };
     taruser = "root";
     commonSSHKeys = {
       "id_ed25519" = {
@@ -99,45 +104,21 @@
         permissions = "0600";
       };
     };
-  in {
-    nixosConfigurations = {
-      xeravus = nixpkgs.lib.nixosSystem {
-        system = systemarch;
-        specialArgs = {inherit inputs pkgs-new pkgs-unstable;};
-        modules = [
-          inputs.disko.nixosModules.disko
-          ./hosts/xeravus/configuration.nix
-        ];
-      };
-      installer = nixpkgs.lib.nixosSystem {
-        system = systemarch;
-        specialArgs = {inherit inputs pkgs-unstable;};
-        modules = [
-          ./hosts/installer/configuration.nix
-          ./profiles/ssh-keys.nix
-        ];
-      };
-      vicuna-image = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
-        specialArgs = {inherit inputs pkgs-new pkgs-unstable;};
-        modules = [
-          ./hosts/vicuna/configuration.nix
-          ./profiles/ssh-keys.nix
-          inputs.nixos-hardware.nixosModules.raspberry-pi-5
-          "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
-        ];
-      };
-      crylia = nixpkgs.lib.nixosSystem {
-        system = systemarch;
-        specialArgs = {inherit inputs pkgs-new pkgs-unstable;};
-        modules = [
-          ./hosts/crylia/configuration.nix
-          ./profiles/ssh-keys.nix
-        ];
-      };
+  in
+    flake-parts.lib.mkFlake {inherit inputs;} {
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      imports = [
+        ./flake-modules/hosts.nix
+        ./flake-modules/colmena.nix
+        ./flake-modules/dev-shells.nix
+      ];
+      perSystem = {
+        pkgs,
+        system,
+        ...
+      }: {};
     };
-    colmena = import ./colmena-hosts.nix {
-      inherit inputs systemarch taruser commonSSHKeys pkgs-new pkgs-unstable;
-    };
-  };
 }

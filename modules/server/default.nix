@@ -1,12 +1,30 @@
 {
   imports = [
+    ./paperlessngx.nix
+    ./postgres.nix
+    ./minecraft-server.nix
+    ./arcane.nix
+    ./home-assistant.nix
+    ./jellyfin.nix
+    ./livesync.nix
+    ./opsbot.nix
+    ./cluster-node.nix
+    ./metasploitable.nix
+    ./prometheus.nix
     ./audiobookshelf.nix
-    ./caddy.nix
+    ./immich.nix
+    ./vikunja.nix
+    ./netbird-server.nix
     ./stay-on.nix
-    ./grafana.nix
     ./pihole.nix
-    ./syncthing-server.nix
     ./vaultwarden.nix
     ./github-runner.nix
+    ./monitoring.nix
+    ./stress.nix
+    ./matrix-server.nix
+    ./homarr.nix
+    ./attic-server.nix
+    ./garage.nix
+    ./gpt4free.nix
   ];
 }

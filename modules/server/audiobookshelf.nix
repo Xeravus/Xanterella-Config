@@ -4,102 +4,50 @@
   lib,
   pkgs-unstable,
   ...
-}: {
+}: let
+  cfg = config.xanterella.audiobookshelf;
+  nodeCfg = config.xanterella.cluster-node;
+in {
   options = {
     xanterella = {
       audiobookshelf = {
-        enable = lib.mkEnableOption "Aktiviert audiobookshelf ohne externes Speichermedium";
-      };
-      audiobookshelf-extern = {
-        enable = lib.mkEnableOption "Aktiviert Audiobookshelf mit externem Speichermedium";
+        enable = lib.mkEnableOption "Aktiviert audiobookshelf";
+        domain = lib.mkOption {
+          type = lib.types.str;
+          default = "${nodeCfg.domain}:1005";
+        };
       };
     };
   };
 
-  config = lib.mkMerge [
-    (lib.mkIf config.xanterella.audiobookshelf.enable {
-      environment = {
-        systemPackages = with pkgs-unstable; [
-          audiobookshelf
-        ];
-      };
-      fileSystems = {
-        "/var/lib/audiobookshelf" = {
-          device = "server-data/nix/audiobookshelf";
-          options = [
-            "bind"
-            "nofail"
-          ];
-        };
-      };
-      services = {
-        audiobookshelf = {
-          enable = true;
-          package = pkgs-unstable.audiobookshelf;
-          host = "0.0.0.0";
-          port = 13378;
-          openFirewall = true;
-        };
-      };
-      systemd = {
-        services = {
+  config = lib.mkIf (cfg.enable && nodeCfg.enable) {
+    virtualisation = {
+      oci-containers = {
+        backend = "podman";
+        containers = {
           audiobookshelf = {
-            environment = {
-              ROUTER_BASE_PATH = "/audiobookshelf";
-            };
+            image = "ghcr.io/advplyr/audiobookshelf:latest";
+            ports = [
+              "0.0.0.0:13378:80"
+            ];
+            volumes = [
+              "/mnt/server-data/audiobookshelf/config:/config"
+              "/mnt/server-data/audiobookshelf/metadata:/metadata"
+              "/mnt/server-data/audiobookshelf/audiobooks:/audiobooks"
+            ];
           };
         };
       };
-      networking = {
-        firewall = {
-          allowedTCPPorts = [
-            13378
-          ];
-        };
-      };
-    })
-    (lib.mkIf config.xanterella.audiobookshelf-extern.enable {
-      environment = {
-        systemPackages = with pkgs-unstable; [
-          audiobookshelf
+    };
+    systemd = {
+      tmpfiles = {
+        rules = [
+          "d /mnt/server-data/audiobookshelf 0755 root root -"
+          "d /mnt/server-data/audiobookshelf/config 0755 root root -"
+          "d /mnt/server-data/audiobookshelf/metadata 0755 root root -"
+          "d /mnt/server-data/audiobookshelf/audiobooks 0755 root root -"
         ];
       };
-      fileSystems = {
-        "/var/lib/audiobookshelf" = {
-          device = "/mnt/server-data/nix/audiobookshelf";
-          options = [
-            "bind"
-            "nofail"
-          ];
-          # Sagt NixOS, dass es erst die Hauptfestplatte mounten muss, bevor dieser Mount passiert
-          depends = ["/mnt/server-data"];
-        };
-      };
-      services = {
-        audiobookshelf = {
-          enable = true;
-          package = pkgs-unstable.audiobookshelf;
-          host = "0.0.0.0";
-          port = 13378;
-          openFirewall = true;
-        };
-      };
-      systemd = {
-        services = {
-          audiobookshelf = {
-            environment = {
-              ROUTER_BASE_PATH = "/audiobookshelf";
-            };
-          };
-        };
-      };
-      networking = {
-        firewall = {
-          allowedTCPPorts = [
-            13378
-          ];
-        };
-      };
-    })
-  ];
+    };
+  };
 }

@@ -3,7 +3,6 @@
   pkgs,
   lib,
   inputs,
-  pkgs-new,
   pkgs-unstable,
   ...
 }: let
@@ -39,8 +38,18 @@ in {
   config = lib.mkIf config.xanterella.spicetify.enable {
     environment = {
       systemPackages = [
-        pkgs-new.spotify-player
+        pkgs-unstable.spotify-player
         pkgs.sptlrx
+        (lib.hiPrio (pkgs.makeDesktopItem {
+          name = "spotify";
+          desktopName = "Spotify";
+          icon = "spotify-client";
+          exec = "/run/current-system/sw/bin/spotify --enable-features=UseOzonePlatform --ozone-platform=wayland %U";
+          tryExec = "/run/current-system/sw/bin/spotify";
+          terminal = false;
+          type = "Application";
+          categories = ["Audio" "Music" "Player" "AudioVideo"];
+        }))
       ];
     };
     programs = {

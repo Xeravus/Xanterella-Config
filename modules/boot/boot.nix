@@ -10,6 +10,9 @@
         enable = lib.mkEnableOption "Aktiviert Grub als bootloader";
       };
       boot-server = {
+        enable = lib.mkEnableOption "Aktiviert Bootoptions für Servers";
+      };
+      boot-vicuna = {
         enable = lib.mkEnableOption "Aktiviert Bootoptions für Raspberry Pi Server";
       };
     };
@@ -38,16 +41,29 @@
             canTouchEfiVariables = true;
           };
           systemd-boot = {
-            enable = false;
+            enable = true;
           };
           grub = {
             enable = false;
           };
-          generic-extlinux-compatible = {
-            enable = true;
-          };
         };
         kernelPackages = pkgs.linuxPackages_6_12;
+        kernelParams = ["btusb.enable_autosuspend=0"];
+      };
+    })
+    (lib.mkIf config.xanterella.boot-vicuna.enable {
+      boot = {
+        loader = {
+          efi = {
+            canTouchEfiVariables = true;
+          };
+          systemd-boot = {
+            enable = lib.mkForce false;
+          };
+          grub = {
+            enable = lib.mkForce false;
+          };
+        };
         kernelParams = ["btusb.enable_autosuspend=0"];
       };
     })

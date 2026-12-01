@@ -1,18 +1,30 @@
 {
   config,
-  pkgs,
   lib,
+  pkgs-unstable,
   ...
-}: {
+}: let
+  cfg = config.xanterella.github-runner;
+in {
   options = {
     xanterella = {
-      github-runner = {
-        enable = lib.mkEnableOption "Aktiviert den GitHub Actions Runner";
+      github-runner = lib.mkOption {
+        default = {};
+        type = lib.types.attrsOf (lib.types.submodule {
+          options = {
+            url = lib.mkOption {
+              type = lib.types.str;
+            };
+            labels = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [];
+            };
+          };
+        });
       };
     };
   };
-
-  config = lib.mkIf config.xanterella.github-runner.enable {
+  config = lib.mkIf (cfg != {}) {
     age = {
       secrets = {
         github-runner-token = {
@@ -20,24 +32,38 @@
         };
       };
     };
-
     services = {
-      github-runners = {
-        xanterella-ci = {
+      github-runners =
+        lib.mapAttrs (runnerName: runnerCfg: {
           enable = true;
-          url = "https://github.com/Xeravus/Xanterella-Cli";
+          package = pkgs-unstable.github-runner;
+          name = "${config.networking.hostName}-${runnerName}";
+          url = runnerCfg.url;
           tokenFile = config.age.secrets.github-runner-token.path;
-          extraPackages = with pkgs; [
-            nix
+          extraLabels = runnerCfg.labels;
+          nodeRuntimes = ["node24"];
+          replace = true;
+          user = "github-runner";
+          group = "github-runner";
+          workDir = "/mnt/server-data/github-runner/default_builder";
+          extraPackages = with pkgs-unstable; [
             git
+            nodejs
             bash
           ];
-          extraLabels = [
-            "nixos"
-            "self-hosted"
-            "xanterella"
-          ];
-        };
+        })
+        cfg;
+    };
+    users.users.github-runner = {
+      isSystemUser = true;
+      group = "github-runner";
+    };
+    users.groups.github-runner = {};
+    systemd = {
+      tmpfiles = {
+        rules = [
+          "d /mnt/server-data/github-runner/default_builder 0755 github-runner github-runner -"
+        ];
       };
     };
   };

@@ -11,22 +11,10 @@
       gnome-keyring = {
         enable = true;
       };
-      hypridle = {
-        enable = true;
-      };
       hyprland = {
         enable = true;
       };
-      hyprlock = {
-        enable = true;
-      };
-      hyprpaper = {
-        enable = true;
-      };
       hyprpicker = {
-        enable = true;
-      };
-      nix-switcher = {
         enable = true;
       };
       nix-timetracker = {
@@ -38,7 +26,7 @@
       sddm = {
         enable = true;
       };
-      swww = {
+      noctalia = {
         enable = true;
       };
     };

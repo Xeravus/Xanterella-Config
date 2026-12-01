@@ -1,5 +1,9 @@
 {
   imports = [
+    ./wordlists.nix
+    ./burp-suite.nix
+    ./sqlmap.nix
+    ./openvpn.nix
     ./aircrack-ng.nix
     ./hashcat.nix
     ./metasploit.nix
@@ -8,5 +12,8 @@
     ./wifite.nix
     ./wireshark.nix
     ./proxychains.nix
+    ./git-dumper.nix
+    ./gobuster.nix
+    ./ffuf.nix
   ];
 }

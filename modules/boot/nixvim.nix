@@ -98,6 +98,22 @@
           }
           {
             mode = "n";
+            key = "<leader>j";
+            action = "<cmd>cnext<CR>";
+            options = {
+              desc = "Nächster Quickfix-Eintrag";
+            };
+          }
+          {
+            mode = "n";
+            key = "<leader>k";
+            action = "<cmd>cprev<CR>";
+            options = {
+              desc = "Vorheriger Quickfix-Eintrag";
+            };
+          }
+          {
+            mode = "n";
             key = "<leader>fp";
             action = "<cmd>lua Snacks.picker.projects()<CR>";
             options = {
@@ -146,6 +162,12 @@
         };
         plugins = {
           lualine = {
+            enable = true;
+          };
+          render-markdown = {
+            enable = true;
+          };
+          indent-blankline = {
             enable = true;
           };
           treesitter = {
@@ -233,7 +255,7 @@
             enable = true;
             settings = {
               format_on_save = {
-                lsp_fallback = true;
+                lsp_fallback = false;
                 timeout_ms = 500;
               };
               formatters_by_ft = {
@@ -243,6 +265,39 @@
                 nix = [
                   "alejandra"
                 ];
+              };
+            };
+          };
+          cmp = {
+            enable = true;
+            settings = {
+              sources = [
+                {name = "nvim_lsp";}
+                {name = "path";}
+                {name = "buffer";}
+              ];
+              mapping = {
+                "<C-n>" = "cmp.mapping.select_next_item()";
+                "<C-p>" = "cmp.mapping.select_prev_item()";
+                "<S-CR>" = "cmp.mapping.confirm({ select = true })";
+                "<C-Space>" = "cmp.mapping.complete()";
+              };
+            };
+          };
+          lsp = {
+            enable = true;
+            servers = {
+              # rust_analyzer = {
+              # enable = false;
+              # installCargo = true;
+              # installRustc = true;
+              # };
+            };
+            keymaps = {
+              lspBuf = {
+                "gd" = "definition";
+                "K" = "hover";
+                "<leader>ca" = "code_action";
               };
             };
           };

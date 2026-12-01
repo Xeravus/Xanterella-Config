@@ -17,10 +17,16 @@
       git = {
         enable = true;
       };
+      kitty = {
+        enable = true;
+      };
       local = {
         enable = true;
       };
       network = {
+        enable = true;
+      };
+      yazi = {
         enable = true;
       };
       nix = {
@@ -30,6 +36,12 @@
         enable = true;
       };
       tailscale = {
+        enable = true;
+      };
+      zsh = {
+        enable = true;
+      };
+      pyroclear = {
         enable = true;
       };
       ssh = {

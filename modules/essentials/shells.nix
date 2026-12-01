@@ -3,9 +3,29 @@
   pkgs,
   lib,
   inputs,
-  zsh-src,
   ...
-}: {
+}: let
+  yaziFunc = ''
+    function y() {
+      local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+      command yazi "$@" --cwd-file="$tmp"
+      IFS= read -r -d "" cwd < "$tmp"
+      [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+      rm -f -- "$tmp"
+    }
+  '';
+  userZshrc = pkgs.writeText "zshrc" ''
+    # 1. Cache & Instant Prompt (prompt_cr ist hier bereits durch NixOS deaktiviert!)
+    ZSH_CACHE_DIR="$HOME/.cache/zsh"
+    if [[ ! -d "$ZSH_CACHE_DIR" ]]; then
+      mkdir -p "$ZSH_CACHE_DIR"
+    fi
+    export ZSH_COMPDUMP="$ZSH_CACHE_DIR/zcompdump-$HOST-$ZSH_VERSION"
+    export DIRENV_LOG_FORMAT=""
+
+    ${yaziFunc}
+  '';
+in {
   options = {
     xanterella = {
       zsh = {
@@ -21,13 +41,26 @@
     (lib.mkIf config.xanterella.zsh.enable {
       environment = {
         systemPackages = with pkgs; [
-          zsh-powerlevel10k
           bat
+          eza
+          jq
         ];
       };
+
+      systemd = {
+        user = {
+          tmpfiles = {
+            rules = [
+              "L+ %h/.zshrc - - - - ${userZshrc}"
+            ];
+          };
+        };
+      };
+
       users = {
         defaultUserShell = pkgs.zsh;
       };
+
       programs = {
         zsh = {
           enable = true;
@@ -37,51 +70,137 @@
           autosuggestions = {
             enable = true;
           };
-          setOptions = [
-            "NO_NOMATCH"
-          ];
           syntaxHighlighting = {
             enable = true;
           };
+
+          promptInit = "";
+
+          setOptions = [
+            "NO_NOMATCH"
+            "NO_PROMPT_CR"
+          ];
+
           shellAliases = {
-            l = "ls -lha";
+            l = "eza --icons -lha";
+            ls = "eza --icons";
+            tree = "eza --tree --icons";
             cl = "clear";
             f = "fastfetch";
             v = "nvim";
             vim = "nvim";
             sv = "sudo nvim";
-            za = "yazi";
+            t = "tmux";
             nix-pr = "nixpkgs-review pr --print-result";
             b = "btop";
             carrun = "cargo c && cargo t && cargo b";
+            pcl = "pyroclear && clear";
+            plc = "pyroclear && clear";
+            p = "pyroclear && clear";
+            cat = "bat";
+            thm = "sudo openvpn ~/tryhackme/VPN/tryhackme.ovpn";
+            larp = "cargo clean -q && cargo build --vv -r";
+            #immich-upload = "nix-shell -p immich-cli --run \"immich upload /home/cato/mount/DCIM/113___11/ -r\"";
+
+            alpha = "ssh cato@alpha";
+            beta = "ssh cato@beta";
+            gamma = "ssh cato@lacrux";
+            delta = "ssh cato@delta";
+            epsilon = "ssh cato@epsilon";
+            zeta = "ssh cato@zeta";
           };
-          interactiveShellInit = ''
-                   ZSH_CACHE_DIR="$HOME/.cache/zsh"
-                   if [[ ! -d "$ZSH_CACHE_DIR" ]]; then
-                     mkdir -p "$ZSH_CACHE_DIR"
-                   fi
 
-                   export ZSH_COMPDUMP="$ZSH_CACHE_DIR/zcompdump-$HOST-$ZSH_VERSION"
-            export DIRENV_LOG_FORMAT=""
+          interactiveShellInit = "";
+        };
+        zoxide = {
+          enable = true;
+          enableZshIntegration = true;
+        };
+        starship = {
+          enable = true;
+          package = pkgs.starship;
+          settings = {
+            "$schema" = "https://starship.rs/schema/starship-schema.json";
 
-                   if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-                     source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-                   fi
+            format = "$custom[](bg:surface2 fg:mauve)$directory[](bg:surface1 fg:surface2)$git_branch$git_status[](bg:surface0 fg:surface1)$rust[](fg:surface0)$line_break$character";
+            palette = "catppuccin_mocha";
 
-                   source ${inputs.p10k-src}/powerlevel10k.zsh-theme
-                   [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+            palettes = {
+              catppuccin_mocha = {
+                rosewater = "#f5e0dc";
+                flamingo = "#f2cdcd";
+                pink = "#f5c2e7";
+                mauve = "#cba6f7";
+                red = "#f38ba8";
+                maroon = "#eba0ac";
+                peach = "#fab387";
+                yellow = "#f9e2af";
+                green = "#a6e3a1";
+                teal = "#94e2d5";
+                sky = "#89dceb";
+                sapphire = "#74c7ec";
+                blue = "#89b4fa";
+                lavender = "#b4befe";
+                text = "#cdd6f4";
+                subtext1 = "#bac2de";
+                subtext0 = "#a6adc8";
+                overlay2 = "#9399b2";
+                overlay1 = "#7f849c";
+                overlay0 = "#6c7086";
+                surface2 = "#585b70";
+                surface1 = "#45475a";
+                surface0 = "#313244";
+                base = "#1e1e2e";
+                mantle = "#181825";
+                crust = "#11111b";
+              };
+            };
 
-                   # Deine Yazi-Funktion bleibt unverändert
-                   function y() {
-                     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-                     command yazi "$@" --cwd-file="$tmp"
-                     IFS= read -r -d "" cwd < "$tmp"
-                     [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-                     rm -f -- "$tmp"
-                   }
-          '';
+            custom = {
+              username = {
+                command = ''echo "$USER@$(hostname)"'';
+                style = "bg:mauve fg:crust";
+                format = "[ $output ]($style)";
+                when = true;
+              };
+            };
+
+            directory = {
+              style = "fg:mauve bg:surface2";
+              format = "[ $path ]($style)";
+              truncation_length = 50;
+            };
+
+            git_branch = {
+              symbol = "";
+              style = "bg:surface1";
+              format = "[[ $symbol ](fg:maroon bg:surface1)]($style)";
+            };
+
+            git_status = {
+              style = "bg:surface1";
+              format = "[[($all_status$ahead_behind )](fg:maroon bg:surface1)]($style)";
+            };
+
+            rust = {
+              symbol = "";
+              style = "bg:surface0";
+              format = "[[ $symbol( $version) ](fg:peach bg:surface0)]($style)";
+            };
+
+            line_break = {
+              disabled = false;
+            };
+
+            character = {
+              disabled = false;
+              success_symbol = "[>](bold fg:teal)";
+              error_symbol = "[>](bold fg:red)";
+            };
+          };
         };
       };
+
       users = {
         users = {
           cato = {
@@ -93,33 +212,24 @@
         };
       };
     })
+
     (lib.mkIf config.xanterella.bash.enable {
-      programs = {
-        bash = {
-          completion = {
-            enable = true;
-          };
-          shellAliases = {
-            l = "ls -lha";
-            cl = "clear";
-            f = "fastfetch";
-            v = "nvim";
-            vim = "nvim";
-            sv = "sudo nvim";
-            za = "yazi";
-            nix-pr = "nixpkgs-review pr --print-result";
-          };
+      programs.bash = {
+        completion.enable = true;
+        shellAliases = {
+          l = "ls -lha";
+          cl = "clear";
+          f = "fastfetch";
+          v = "nvim";
+          vim = "nvim";
+          sv = "sudo nvim";
+          za = "yazi";
+          nix-pr = "nixpkgs-review pr --print-result";
         };
       };
-      users = {
-        users = {
-          cato = {
-            shell = pkgs.bash;
-          };
-          root = {
-            shell = pkgs.bash;
-          };
-        };
+      users.users = {
+        cato.shell = pkgs.bash;
+        root.shell = pkgs.bash;
       };
     })
   ];

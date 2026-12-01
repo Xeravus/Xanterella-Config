@@ -11,6 +11,9 @@
       lazysql = {
         enable = true;
       };
+      codex = {
+        enable = true;
+      };
       nix-review = {
         enable = true;
       };
@@ -27,7 +30,15 @@
         enable = true;
       };
       github-runner = {
-        enable = true;
+        "fast_builder" = {
+          url = "https://github.com/Xeravus/Xanterella-Cli";
+          labels = [
+            "nixos"
+            "self-hosted"
+            "xanterella"
+            "fast"
+          ];
+        };
       };
     };
   };

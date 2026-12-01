@@ -44,6 +44,9 @@
       tailscale = {
         enable = true;
       };
+      netbird = {
+        enable = false;
+      };
       tree = {
         enable = true;
       };
@@ -54,6 +57,12 @@
         enable = true;
       };
       zip = {
+        enable = true;
+      };
+      attic = {
+        enable = true;
+      };
+      pyroclear = {
         enable = true;
       };
       zsh = {

@@ -1,9 +1,12 @@
 {
   imports = [
     ./hyprland
+    ./noctalia.nix
     ./gnome
     ./browser.nix
     ./brightnessctl.nix
+    ./bitwarden.nix
+    ./element.nix
     ./cava.nix
     ./kitty.nix
     ./nix-switcher.nix
@@ -16,5 +19,6 @@
     ./screenshots.nix
     ./tldr.nix
     ./yazi.nix
+    ./lightdm.nix
   ];
 }

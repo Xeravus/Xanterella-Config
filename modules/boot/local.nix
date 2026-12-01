@@ -13,6 +13,16 @@
   };
 
   config = lib.mkIf config.xanterella.local.enable {
+    age = {
+      secrets = {
+        password_cato = {
+          file = ./../agenix/password_cato.age;
+        };
+        password_root = {
+          file = ./../agenix/password_root.age;
+        };
+      };
+    };
     time = {
       timeZone = "Europe/Berlin";
     };
@@ -34,6 +44,7 @@
       keyMap = "de";
     };
     users = {
+      mutableUsers = false;
       users = {
         cato = {
           isNormalUser = true;
@@ -43,7 +54,10 @@
             "wheel"
             "plugdev"
           ];
-          initialPassword = "xeravus";
+          hashedPasswordFile = config.age.secrets.password_cato.path;
+        };
+        root = {
+          hashedPasswordFile = config.age.secrets.password_root.path;
         };
       };
     };

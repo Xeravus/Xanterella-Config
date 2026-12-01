@@ -11,6 +11,9 @@
       cava = {
         enable = true;
       };
+      vlc = {
+        enable = true;
+      };
       fastfetch = {
         enable = true;
       };
@@ -18,6 +21,12 @@
         enable = true;
       };
       kitty = {
+        enable = true;
+      };
+      bitwarden = {
+        enable = false;
+      };
+      element = {
         enable = true;
       };
       nitch = {
@@ -33,9 +42,6 @@
         enable = true;
       };
       pulsemixer = {
-        enable = true;
-      };
-      quickshell = {
         enable = true;
       };
       spicetify = {
