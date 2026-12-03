@@ -4,18 +4,9 @@
   lib,
   ...
 }: {
-  options = {
-    xanterella = {
-      postgres = {
-        enable = lib.mkEnableOption "Aktiviert postgres";
-      };
-    };
-  };
-
   config = lib.mkIf config.xanterella.postgres.enable {
     services.postgresql = {
       enable = true;
-      package = pkgs.postgresql_17;
       ensureDatabases = [
         "atticd"
         "matrix-synapse"
@@ -24,22 +15,30 @@
       ];
       ensureUsers = [
         {
+          ensureDBOwnership = true;
           name = "atticd";
-          ensureDBOwnership = true;
         }
         {
+          ensureDBOwnership = true;
           name = "matrix-synapse";
-          ensureDBOwnership = true;
         }
         {
+          ensureDBOwnership = true;
           name = "mautrix-whatsapp";
-          ensureDBOwnership = true;
         }
         {
-          name = "mautrix-discord";
           ensureDBOwnership = true;
+          name = "mautrix-discord";
         }
       ];
+      package = pkgs.postgresql_17;
+    };
+  };
+  options = {
+    xanterella = {
+      postgres = {
+        enable = lib.mkEnableOption "Aktiviert postgres";
+      };
     };
   };
 }
