@@ -29,7 +29,7 @@ in {
     services = {
       garage = {
         enable = true;
-        package = pkgs-unstable.garage;
+        package = pkgs-unstable.garage_2;
         environmentFile = config.age.secrets.garage-secrets.path;
         settings = {
           metadata_dir = "/mnt/server-data/garage/meta";

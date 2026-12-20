@@ -16,14 +16,6 @@
       };
       purity = "impure";
     };
-    nodeNixpkgs = {
-      vicuna = import inputs.nixpkgs {
-        system = "aarch64-linux";
-        config = {
-          allowUnfree = true;
-        };
-      };
-    };
     specialArgs = {
       inputs = inputs;
       pkgs-new = pkgs-new;
