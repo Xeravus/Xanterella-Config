@@ -5,13 +5,24 @@
 }: {
   config = {
     xanterella = {
+      codex = {
+        enable = true;
+      };
       direnv = {
         enable = true;
       };
-      lazysql = {
-        enable = true;
+      github-runner = {
+        "fast_builder" = {
+          labels = [
+            "nixos"
+            "self-hosted"
+            "xanterella"
+            "fast"
+          ];
+          url = "https://github.com/Xeravus/Xanterella-Cli";
+        };
       };
-      codex = {
+      lazysql = {
         enable = true;
       };
       nix-review = {
@@ -20,25 +31,14 @@
       nodejs = {
         enable = true;
       };
-      vimgolf = {
+      tokei = {
         enable = true;
       };
-      tokei = {
+      vimgolf = {
         enable = true;
       };
       vscode = {
         enable = true;
-      };
-      github-runner = {
-        "fast_builder" = {
-          url = "https://github.com/Xeravus/Xanterella-Cli";
-          labels = [
-            "nixos"
-            "self-hosted"
-            "xanterella"
-            "fast"
-          ];
-        };
       };
     };
   };
