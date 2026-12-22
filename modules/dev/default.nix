@@ -1,11 +1,11 @@
 {
   imports = [
-    ./direnv.nix
     ./codex.nix
-    ./tokei.nix
+    ./direnv.nix
     ./lazysql.nix
     ./nix-review.nix
     ./nodejs.nix
+    ./tokei.nix
     ./vimgolf.nix
     ./vscode.nix
   ];
